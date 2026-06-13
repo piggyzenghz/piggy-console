@@ -1,0 +1,16 @@
+[Unit]
+Description=piggy-console dashboard server
+After=network.target docker.service
+
+[Service]
+Type=simple
+# Adjust user and path to your setup
+User=ubuntu
+WorkingDirectory=/home/ubuntu/piggy-console
+Environment=DASH_PORT=3020
+ExecStart=/usr/bin/python3 /home/ubuntu/piggy-console/dash_server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
